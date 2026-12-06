@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 14:47:53 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/06 15:56:30 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/06 17:22:39 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -50,7 +50,7 @@ re: fclean all
 
 .PHONY: all clean fclean re
 
-# More
+# More		==================================================
 
 r: run
 
@@ -67,7 +67,7 @@ valgrind: $(NAME)
 
 .PHONY: r run val valgrind
 
-# Debug
+# Debug		==================================================
 
 d: debug
 
