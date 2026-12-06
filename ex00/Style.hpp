@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 15:00:22 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 16:08:54 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:42:14 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 # define CYN		"\033[0;36m"
 # define WHT		"\033[0;37m"
 
-std::string twoColors(std::string text, std::string c1, std::string c2);
+std::string twoColors  (std::string text, std::string c1, std::string c2);
 std::string threeColors(std::string text, std::string c1, std::string c2, std::string c3);
 
 void printRepeat(std::string text, int n, std::string color);
