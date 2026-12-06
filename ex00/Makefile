@@ -6,23 +6,28 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 14:47:53 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/06 14:54:36 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/06 15:56:30 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME     = convert
+NAME_D   = d_$(NAME)
 
 C++      = c++
 C_FLAGS  = -std=c++98 -Wall -Wextra -Werror
+D_FLAGS	 = -D DEBUG_MODE=1
 
 INC      = .
-INCS     = ScalarConverter.hpp
+INCS     = ScalarConverter.hpp \
+           Style.hpp
 
 SRCS     = main.cpp \
-           ScalarConverter.cpp
+           ScalarConverter.cpp \
+		   Style.cpp
 
 OBJS_PTH = objs/
 OBJS     = $(SRCS:%.cpp=$(OBJS_PTH)%.o)
+OBJS_D	 = $(SRCS:%.cpp=$(OBJS_PTH)%_d.o)
 
 all: $(NAME)
 
@@ -50,7 +55,9 @@ re: fclean all
 r: run
 
 run: all
-	./$(NAME)
+	./$(NAME) 10
+	./$(NAME) a
+	./$(NAME) 0.42
 
 VFLAGS		=	--leak-check=full --show-leak-kinds=all
 
@@ -59,3 +66,18 @@ valgrind: $(NAME)
 	valgrind $(VFLAGS) ./$(NAME)
 
 .PHONY: r run val valgrind
+
+# Debug
+
+d: debug
+
+debug : $(NAME_D)
+	./$(NAME_D)
+
+$(NAME_D): $(OBJS_D)
+	$(C++) $(C++FLAGS) $(OBJS_D) $(D_FLAGS) -I$(INC) -o $(NAME_D)
+
+$(OBJS_PTH)%_d.o: %.cpp Makefile $(INCS) | $(OBJS_PTH)
+	$(C++) $(C++FLAGS) -c $< -o $@ $(D_FLAGS)
+
+.PHONY: d debug
