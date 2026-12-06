@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 17:17:01 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 03:21:10 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,14 +126,6 @@ void	printOther(const std::string& str)
 		std::cout << PUR "float : " YLW "-inff"   << std::endl;
 		std::cout << BLU "double: " YLW "-inf"    << std::endl;
 	}
-}
-
-static void printCastChar(void &cast)
-{
-	if (isprint(cast))
-		std::cout << CYN << "'" << static_cast<char>(cast) << "'" << std::endl;
-	else
-		std::cout << YLW << "Non displayable" << std::endl;
 }
 
 void	convertChar(const std::string& str, size_t& len)
