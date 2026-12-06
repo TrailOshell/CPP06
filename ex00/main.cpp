@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 16:09:10 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:33:55 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 
 void test_convert(std::string str)
 {
-	std::cout << PUR "input: " << CYN << str << GRN "  ===== == =" << NCL << std::endl;
+	std::cout << CYN << str << GRN "  ===== == =" << NCL << std::endl;
 
 	ScalarConverter::convert(str);
 	
@@ -29,12 +29,12 @@ void test_all()
 	test_convert( "1");
 	test_convert("-1");
 	
-	test_convert("nan");
-	test_convert("nanf");
-	test_convert(" +inf");
-	test_convert("++inf");
-	test_convert(" -inf");
-	test_convert("--inf");
+	test_convert(  "nan");
+	test_convert( "nanf");
+	test_convert( "+inf");
+	test_convert("+inff");
+	test_convert( "-inf");
+	test_convert("-inff");
 }
 
 int main(int argc, char **argv)
