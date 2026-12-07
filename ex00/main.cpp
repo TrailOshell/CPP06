@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:36:26 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:15:12 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ int main(int argc, char **argv)
 		test_all();
 
 	if (argc != 2)
-		std::cout << "Please enter any following data type: char, int, float, double";
+		std::cout << CYN "Please enter any following data type: " YLW "char, " GRN "int, " PUR "float, " BLU "double";
 	else
 		test_convert(argv[1]);
 

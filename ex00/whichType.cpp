@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:31:11 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 18:04:20 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 20:18:46 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,14 +45,17 @@ static int	isInt(const std::string& str, size_t& len)
 	return 1;
 }
 
-static int	isFloat(const std::string& str, size_t& len, size_t& dot)
+static int	isDecimal(const std::string& str, size_t& len, size_t& dot)
 {
 	for (int j = dot - 1; j >= 0; j--)
 	{
-		if (!isdigit(str[j]) && j != 0)
-			return 0;
-		if (!isdigit(str[j]) && j == 0 && str[j] != '+' && str[j] != '-')
-			return 0;
+		if (!isdigit(str[j]))
+		{
+			if (j != 0)
+				return 0;
+			if (j == 0 && str[j] != '+' && str[j] != '-')
+				return 0;
+		}
 	}
 	for (size_t i = dot + 1; i < len; i++)
 	{
@@ -68,21 +71,20 @@ e_type  whichType(const std::string& str, size_t& len)
 {
     size_t  dot = str.find('.');
     size_t  f   = str.find('f');
-    if (dot == std::string::npos)
+    if      (dot == std::string::npos)
     {
-        if (isOther(str))
-            return OTHER;
-        if (isChar(str, len))
-            return CHAR;
-        if (isInt(str, len))
-            return INT;
+        if (isOther(str))     return OTHER;
+        if (isChar(str, len)) return CHAR;
+        if (isInt(str, len))  return INT;
     }
-    if      (f != std::string::npos && dot != std::string::npos)
-    {
-        if (isFloat(str, len, dot))
-        return FLOAT;
-    }
-    else if (f == std::string::npos && dot != std::string::npos)
-        return DOUBLE;
-    return INVALID;
+	else if (dot != std::string::npos)
+	{
+		if (isDecimal(str, len, dot))
+		{
+			if      (f != std::string::npos) return FLOAT;
+			else if (f == std::string::npos) return DOUBLE;
+		}
+	}
+    
+	return INVALID;
 }

@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/07 03:36:24 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/07 19:59:06 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,12 @@ valgrind:
 	make val -C ex00/
 	make val -C ex01/
 	make val -C ex02/
+
+d: debug
+debug:
+	make d -C ex00/
+	make d -C ex01/
+	make d -C ex02/
 
 .PHONY: all clean fclean re
 .PHONY: val valgrind 0 00 1 01 2 02 3 03

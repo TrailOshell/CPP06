@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 14:47:53 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/07 17:45:38 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/07 19:59:27 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -22,8 +22,8 @@ INCS     = ScalarConverter.hpp
 
 SRCS     = main.cpp \
 		   ScalarConverter.cpp \
-		   ConvertType.cpp \
-		   WhichType.cpp
+		   convertType.cpp \
+		   whichType.cpp
 
 OBJS_PTH = objs/
 OBJS     = $(SRCS:%.cpp=$(OBJS_PTH)%.o)
