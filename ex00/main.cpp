@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:52:04 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 03:08:16 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void test_convert(std::string str, std::string text)
 
 void test_all()
 {
-	std::cout << YLW "===== " PUR "pseudo-literals" RED "INVALID" YLW " =====" << std::endl;
+	std::cout << YLW "===== " PUR "pseudo-literals" YLW " =====" << std::endl;
 	test_convert(  "nan", "");
 	test_convert( "nanf", "");
 	test_convert( "+inf", "");
@@ -57,6 +57,7 @@ void test_all()
 	test_convert( "-inf", "");
 	test_convert("-inff", "");
 
+	std::cout << YLW "===== " PUR "MIN MAX DEFINE" YLW " =====" << std::endl;
 	test_convert("2147483647", "MAX_INT");
 	test_convert("-2147483648", "MIN_INT");
 	test_convert("340282000000000000000000000000000000000.0f", " MAX_FLOAT");
@@ -64,25 +65,31 @@ void test_all()
 	test_convert("179769000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0", " MAX_DOUBLE");
 	test_convert("-179769000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000.0", "-MAX_DOUBLE");
 	
-	test_convert("179769214872194741924871294871982471421214421411231234523453534252345252435834725324534523545234523542345235452342412312312312321321304444444444444345345234857589825479834759823475983472584358734578423587403295873409578023547809237850923478509237850234785098347509823475098347642385753423453453535234583249582.0f", "");
-	test_convert("-179769214872194741924871294871982471421214421411231234523453534252345252435834725324534523545234523542345235452342412312312312321321304444444444444345345234857589825479834759823475983472584358734578423587403295873409578023547809237850923478509237850234785098347509823475098347642385753423453453535234583249582.0f", "");
 	
+	std::cout << YLW "===== " PUR "case " YLW "INT" YLW " =====" << std::endl;
 	test_convert( "0", "");
 	test_convert( "1", "");
 	test_convert("-1", "");
-	
 	test_convert("42", "");
+	test_convert("1000000000000", "");
+	
+	std::cout << YLW "===== " PUR "case " YLW "CHAR" YLW " =====" << std::endl;
 	test_convert("*", "");
 	test_convert("A", "");
 	test_convert(" ", "space char");
 	test_convert("\t", "\\t");
 	test_convert("\n", "\\n");
 	
-	test_convert("a10", "");
-	test_convert("1000000000000", "");
+	std::cout << YLW "===== " PUR "case " PUR "FLOAT" YLW " =====" << std::endl;
+	test_convert("4242424242424242424242424242.0f", "");
+	test_convert("-4242424242424242424242424242.0f", "");
 
+	std::cout << YLW "===== " PUR "case " BLU "DOUBLE" YLW " =====" << std::endl;
+	test_convert("17976921487219474192487129487198247142121447598347258483249582.0", "");
+	test_convert("-1797692148721947419248712948719824714873459582.0", "");
+	
 	std::cout << YLW "===== " PUR "case " RED "INVALID" YLW " =====" << std::endl;
-	// case INVALID
+	test_convert("a10", "");
 	test_convert("100000000a000", "");
 	test_convert("1000000000a00", "");
 	test_convert("10000000000a0", "");
@@ -92,7 +99,7 @@ void test_all()
 
 void	debugDefine()
 {
-	std::cout << PUR " MIN_INT    = " << CYN << MIN_INT << NCL << std::endl;
+	std::cout << PUR " MIN_INT    = "  << CYN << MIN_INT << NCL << std::endl;
 	std::cout << PUR " MAX_INT    =  " << CYN << MAX_INT << NCL << std::endl;
 	std::cout << PUR " MIN_FLOAT  =  " << CYN << MIN_FLOAT << NCL << std::endl;
 	std::cout << PUR " MAX_FLOAT  =  " << CYN << MAX_FLOAT << NCL << std::endl;
@@ -116,7 +123,7 @@ int main(int argc, char **argv)
 	}
 
 	if (argc != 2)
-		std::cout << CYN "Please enter any following data type: " YLW "char, " GRN "int, " PUR "float, " BLU "double";
+		std::cout << CYN "Please enter any following data type: " YLW "char, " GRN "int, " PUR "float, " BLU "double" NCL << std::endl;
 	else
 		test_convert(argv[1], "");
 
