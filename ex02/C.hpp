@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:37 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 17:38:38 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:54:36 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 
 # include "Base.hpp"
 
-class C : public Base
-{
-
-};
+class C : public Base { };
 
 #endif
