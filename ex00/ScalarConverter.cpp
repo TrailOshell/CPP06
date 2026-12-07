@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 03:16:19 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 05:00:23 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ void    ScalarConverter::convert(const std::string& str)
             printPseudoLiteral(str);
             break;
 		case CHAR:
-			if (DEBUG_MODE >= 1) std::cout << PUR "case " YLW "CHAR:" NCL << std::endl;
+			if (DEBUG_MODE >= 1) std::cout << PUR "case " YLW "CHAR" NCL << std::endl;
 			c = str[0];
 			i = static_cast<int>(c);
 			f = static_cast<float>(c);
@@ -90,7 +90,7 @@ void    ScalarConverter::convert(const std::string& str)
             tolerance = 1;
 			break;
 		case INT:
-			if (DEBUG_MODE >= 1) std::cout << PUR "case " GRN "INT:" NCL << std::endl;
+			if (DEBUG_MODE >= 1) std::cout << PUR "case " GRN "INT" NCL << std::endl;
 			l = std::atol(str.c_str());
 			i = static_cast<int>(l);
 			c = static_cast<char>(l);
@@ -100,7 +100,7 @@ void    ScalarConverter::convert(const std::string& str)
 			if (DEBUG_MODE == 2) debugConvertVal(c, i, f, d, l, tolerance);
 			break;
 		case FLOAT:
-			if (DEBUG_MODE >= 1) std::cout << PUR "case " PUR "FLOAT:" NCL << std::endl;
+			if (DEBUG_MODE >= 1) std::cout << PUR "case " PUR "FLOAT" NCL << std::endl;
             d = std::atof(str.c_str());
             f = std::atof(str.c_str());
             c = static_cast<char>(f);
@@ -110,7 +110,7 @@ void    ScalarConverter::convert(const std::string& str)
 			if (DEBUG_MODE == 2) debugConvertVal(c, i, f, d, l, tolerance);
 			break;
 		case DOUBLE:
-			if (DEBUG_MODE >= 1) std::cout << PUR "case " BLU "DOUBLE:" NCL << std::endl;
+			if (DEBUG_MODE >= 1) std::cout << PUR "case " BLU "DOUBLE" NCL << std::endl;
             d = std::atof(str.c_str());
 			c = static_cast<char>(d);
 			i = static_cast<int>(d);
