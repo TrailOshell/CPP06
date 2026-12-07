@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:19 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:34:41 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:58:45 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,52 +22,52 @@
 Base *generate(void)
 {
 	int i = rand() % 3;
-	
-	if (i == 0)
-		return new A;
-	else if (i == 1)
-		return new B;
-	else
-		return new C;
+
+	std::cout << CYN "random number   = " << YLW << i << NCL << std::endl;
+
+	switch (i)
+	{
+		case 0:  return new A;
+		case 1:  return new B;
+		case 2:  return new C;
+		default: return NULL;
+	}
 }
 
 void identify(Base *p)
 {
-	if      (dynamic_cast<A*>(p))
-		std::cout << "A" << std::endl;
-	
-	else if (dynamic_cast<B*>(p))
-		std::cout << "B" << std::endl;
-	
-	else if (dynamic_cast<C*>(p))
-		std::cout << "C" << std::endl;
+	if      (dynamic_cast<A*>(p)) std::cout << GRN "A" NCL << std::endl;
+	else if (dynamic_cast<B*>(p)) std::cout << BLU "B" NCL << std::endl;
+	else if (dynamic_cast<C*>(p)) std::cout << YLW "C" NCL << std::endl;
 }
 
 void identify(Base &p)
 {
-	try
-	{
-		A &a = dynamic_cast<A&>(p);
-		(void)a;
-		std::cout << "A" << std::endl;
+	try {
+		(void) dynamic_cast<A&>(p);
+		std::cout << GRN "A " NCL;
 	}
-	catch (std::exception &e) {}
+	catch (std::exception &e) {
+		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+	}
 	
-	try
-	{
-		B &b = dynamic_cast<B&>(p);
-		(void)b;
-		std::cout << "B" << std::endl;
+	try {
+		(void) dynamic_cast<B&>(p);
+		std::cout << BLU "B " NCL;
 	}
-	catch (std::exception &e) {}
+	catch (std::exception &e) {
+		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+	}
 	
-	try
-	{
-		C &c = dynamic_cast<C&>(p);
-		(void)c;
-		std::cout << "C" << std::endl;
+	try {
+		(void) dynamic_cast<C&>(p);
+		std::cout << YLW "C " NCL;
 	}
-	catch (std::exception &e) {}
+	catch (std::exception &e) {
+		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+	}
+
+	std::cout << std::endl;
 }
 
 int main(void)
@@ -77,12 +77,11 @@ int main(void)
 	Base *ptr = generate();
 	Base &ref = *ptr;
 
-	std::cout << CYN;
-	
+	std::cout << PUR "identify(" CYN "ptr" PUR ") --> " NCL;
 	identify(ptr);
-	identify(ref);
 	
-	std::cout << NCL;
+	std::cout << PUR "identify(" CYN "ref" PUR ") --> " NCL;
+	identify(ref);
 	
 	delete ptr;
 	
