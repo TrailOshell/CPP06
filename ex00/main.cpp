@@ -6,11 +6,25 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 00:42:43 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:04:38 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
+
+void printRepeat(std::string text, int n, std::string color)
+{
+	if (color == "")
+		color = NCL;
+
+	std::cout << color;
+
+	while (n--)
+		std::cout << text;
+
+	std::cout << NCL << std::endl;
+}
+
 void test_convert(std::string str, std::string text)
 {
 	int len = std::strlen("  ========== === == =");

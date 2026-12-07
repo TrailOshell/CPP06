@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:25:20 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 18:10:51 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:05:44 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,5 @@ class Serializer
 # define PUR		"\033[0;35m"
 # define CYN		"\033[0;36m"
 # define WHT		"\033[0;37m"
-
-void printRepeat(std::string text, int n, std::string color);
 
 #endif

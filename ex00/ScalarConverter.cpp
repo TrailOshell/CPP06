@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 00:52:42 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:06:10 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,19 +155,4 @@ void    ScalarConverter::convert(const std::string& str)
 		std::cout << CYN << d << (tolerance ? ".0" : "") << NCL << std::endl;
 	else
 		std::cout << YLW "impossible" << std::endl;
-
-	
-}
-
-void printRepeat(std::string text, int n, std::string color)
-{
-	if (color == "")
-		color = NCL;
-
-	std::cout << color;
-
-	while (n--)
-		std::cout << text;
-
-	std::cout << NCL << std::endl;
 }
