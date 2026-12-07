@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 17:36:22 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/06 17:46:24 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/07 17:26:07 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,15 +19,9 @@ C_FLAGS  = -std=c++98 -Wall -Wextra -Werror
 D_FLAGS	 = -D DEBUG_MODE=1
 
 INC      = .
-INCS     = Base.hpp \
-		   A.hpp \
-		   B.hpp \
-		   C.hpp \
-           Style.hpp
+INCS     = Base.hpp A.hpp B.hpp C.hpp 
 
-SRCS     = main.cpp \
-           Base.cpp \
-		   Style.cpp
+SRCS     = Base.cpp main.cpp
 
 OBJS_PTH = objs/
 OBJS     = $(SRCS:%.cpp=$(OBJS_PTH)%.o)

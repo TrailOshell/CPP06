@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 17:19:04 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/06 17:26:18 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/07 17:25:33 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,13 +18,9 @@ C_FLAGS  = -std=c++98 -Wall -Wextra -Werror
 D_FLAGS	 = -D DEBUG_MODE=1
 
 INC      = .
-INCS     = Serializer.hpp \
-           Style.hpp \
-		   Data.hpp
+INCS     = Serializer.hpp Data.hpp
 
-SRCS     = main.cpp \
-           Serializer.cpp \
-		   Style.cpp
+SRCS     = Serializer.cpp main.cpp 
 
 OBJS_PTH = objs/
 OBJS     = $(SRCS:%.cpp=$(OBJS_PTH)%.o)

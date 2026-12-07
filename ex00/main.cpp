@@ -6,20 +6,19 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:10:51 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:36:26 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
-#include "Style.hpp"
 
 void test_convert(std::string str)
 {
-	std::cout << CYN << str << GRN "  ===== == =" << NCL << std::endl;
+	std::cout << CYN << str << GRN "  ========== === == =" << NCL << std::endl;
 
 	ScalarConverter::convert(str);
 	
-	int len = str.length() + std::strlen("  ===== == =");
+	int len = str.length() + std::strlen("  ========== === == =");
 	printRepeat("‾", len, GRN);
 }
 

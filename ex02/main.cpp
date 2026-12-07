@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:19 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 17:49:48 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:34:41 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
-
-#include "Style.hpp"
 
 #include <iostream>
 #include <cstdlib>
@@ -78,9 +76,13 @@ int main(void)
 	
 	Base *ptr = generate();
 	Base &ref = *ptr;
+
+	std::cout << CYN;
 	
 	identify(ptr);
 	identify(ref);
+	
+	std::cout << NCL;
 	
 	delete ptr;
 	
