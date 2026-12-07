@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:34 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:26:38 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:27:01 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,6 @@ class Base
 	public:
 		virtual ~Base() {};
 };
-
-# include <iostream>
-# include <string>
-# include <cstring>
 
 # ifndef DEBUG_MODE
 #  define DEBUG_MODE	0
@@ -36,7 +32,5 @@ class Base
 # define PUR		"\033[0;35m"
 # define CYN		"\033[0;36m"
 # define WHT		"\033[0;37m"
-
-void printRepeat(std::string text, int n, std::string color);
 
 #endif

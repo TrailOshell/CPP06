@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:25:20 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:32:35 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:10:51 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 # include "Data.hpp"
 
-# include <stdint.h>
 # include <iostream>
+# include <stdint.h>
 
 class Serializer
 {
