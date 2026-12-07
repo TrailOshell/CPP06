@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:19 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 19:21:02 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:45:12 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,11 @@ void identify(Base &p)
 
 void repeatGenerate(int n)
 {
+	if (n <= 0)
+	{
+		std::cout << RED "invalid input" NCL << std::endl;
+		return;
+	}
 	std::cout << PUR "running " << YLW << n << PUR " times" << NCL << std::endl;
 
 	for (int i = 0; i < n; i++)
@@ -80,7 +85,6 @@ void repeatGenerate(int n)
 		
 		Base *ptr = generate();
 		Base &ref = *ptr;
-
 
 		std::cout << PUR "identify(" CYN "ptr" PUR ") --> " NCL;
 		identify(ptr);
@@ -110,7 +114,7 @@ int main(int argc, char** argv)
 		delete ptr;
 	}
 	else if  (argc == 2)
-		repeatGenerate( std::atoi(argv[1]));
+		repeatGenerate(std::atoi(argv[1]));
 	else
 		std::cout << RED "invalid input" NCL << std::endl;
 	
