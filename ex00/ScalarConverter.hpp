@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:14:57 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:04:15 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:57:09 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@
 
 enum    e_type
 {
-    LITERAL = 0,
+    PSDLTR  = 0,
     CHAR    = 1,
     INT     = 2,
     FLOAT   = 3,
@@ -54,7 +54,7 @@ class	ScalarConverter
 e_type	whichType    (const std::string& str, size_t& len);
 
 // convertType.cpp
-void	printLiteral (const std::string& str);
+void	printPseudoLiteral (const std::string& str);
 void	convertChar  (const std::string& str, size_t& len);
 void	convertInt   (const std::string& str);
 void	convertFloat (const std::string& str);

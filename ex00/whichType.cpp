@@ -6,13 +6,13 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:31:11 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 01:13:11 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:56:15 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
 
-static int	isLiteral(const std::string& str)
+static int	isPseudoLiteral(const std::string& str)
 {
 	if (str == "nan" || str == "nanf" || str == "+inf" || str == "+inff" || str == "-inf" || str == "-inff")
 		return 1;
@@ -95,7 +95,7 @@ e_type  whichType(const std::string& str, size_t& len)
     size_t  f   = str.find('f');
     if      (dot == std::string::npos)
     {
-        if (isLiteral(str))   return LITERAL;
+        if (isPseudoLiteral(str))   return PSDLTR;
         if (isChar(str, len)) return CHAR;
         if (isInt(str, len))  return INT;
     }

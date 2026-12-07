@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:06:10 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:57:08 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ ScalarConverter	&ScalarConverter::operator=(ScalarConverter const &copy)
 	return *this;
 }
 
-void	printLiteral(const std::string& str)
+void	printPseudoLiteral(const std::string& str)
 {
 	std::cout << YLW "char  : " YLW "impossible" << std::endl; 
 	std::cout << GRN "int   : " YLW "impossible" << std::endl;
@@ -77,9 +77,9 @@ void    ScalarConverter::convert(const std::string& str)
 			if (DEBUG_MODE >= 1) std::cout << PUR "case " RED "INVALID" << NCL << std::endl;
             std::cout << RED "Invalid input" NCL << std::endl;
             break;
-        case LITERAL:
-			if (DEBUG_MODE >= 1) std::cout << PUR "case " CYN "LITERAL" << NCL << std::endl;
-            printLiteral(str);
+        case PSDLTR:
+			if (DEBUG_MODE >= 1) std::cout << PUR "case " CYN "PSDLTR" << NCL << std::endl;
+            printPseudoLiteral(str);
             break;
 		case CHAR:
 			if (DEBUG_MODE >= 1) std::cout << PUR "case " YLW "CHAR:" NCL << std::endl;
@@ -124,7 +124,7 @@ void    ScalarConverter::convert(const std::string& str)
 			d = std::numeric_limits<double>::quiet_NaN();
 	}
 
-    if (type == LITERAL || type == INVALID)
+    if (type == PSDLTR || type == INVALID)
         return ;
     
 	std::cout << YLW "char  : ";

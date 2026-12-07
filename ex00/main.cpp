@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:04:38 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:52:04 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,7 @@ void test_convert(std::string str, std::string text)
 
 void test_all()
 {
+	std::cout << YLW "===== " PUR "pseudo-literals" RED "INVALID" YLW " =====" << std::endl;
 	test_convert(  "nan", "");
 	test_convert( "nanf", "");
 	test_convert( "+inf", "");
@@ -80,6 +81,7 @@ void test_all()
 	test_convert("a10", "");
 	test_convert("1000000000000", "");
 
+	std::cout << YLW "===== " PUR "case " RED "INVALID" YLW " =====" << std::endl;
 	// case INVALID
 	test_convert("100000000a000", "");
 	test_convert("1000000000a00", "");
