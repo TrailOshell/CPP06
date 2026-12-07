@@ -6,11 +6,11 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/07 19:59:06 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 03:58:15 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-all: 0 1 2 3
+all: 0 1 2
 
 0: 00
 00:
@@ -50,4 +50,4 @@ debug:
 	make d -C ex02/
 
 .PHONY: all clean fclean re
-.PHONY: val valgrind 0 00 1 01 2 02 3 03
+.PHONY: val valgrind 0 00 1 01 2 02
