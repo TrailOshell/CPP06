@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:31:11 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 21:41:16 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 01:13:11 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,31 @@ static int	isInt(const std::string& str, size_t& len)
 		i++;
 	}
 
-	while (str[i] && ( len > 0 ) && ( len < (12 - isSigned) ))
+	while (str[i] && ( i < (12 - isSigned) ))
 		if (!isdigit(str[i++]))
 			return 0;
+
+	bool     foundDot = false;
+	while (str[i] && ( i < len))
+	{
+		if (!isdigit(str[i]))
+		{
+			if (str[i] == '.')
+				if (foundDot == true)
+					return 0;
+				else
+					foundDot = true;
+			else if (i != len - 1 && str[i] == 'f')
+				return 0;
+			else
+				return 0;
+		}
+		i++;
+	}
+
+	std::cout << "i = " << i << std::endl;
+	std::cout << "len = " << len << std::endl;
+
 	return 1;
 }
 
@@ -73,7 +95,7 @@ e_type  whichType(const std::string& str, size_t& len)
     size_t  f   = str.find('f');
     if      (dot == std::string::npos)
     {
-        if (isLiteral(str))     return LITERAL;
+        if (isLiteral(str))   return LITERAL;
         if (isChar(str, len)) return CHAR;
         if (isInt(str, len))  return INT;
     }

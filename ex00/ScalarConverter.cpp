@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 23:56:12 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 00:52:42 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ void    ScalarConverter::convert(const std::string& str)
 			c = static_cast<char>(l);
 			f = static_cast<float>(l);
 			d = static_cast<double>(l);
-            tolerance = ((l <= 999999));
+            tolerance = ((std::fabs(l) <= 999999));
 			if (DEBUG_MODE == 2) debugConvertVal(c, i, f, d, l, tolerance);
 			break;
 		case FLOAT:
@@ -106,7 +106,7 @@ void    ScalarConverter::convert(const std::string& str)
             c = static_cast<char>(f);
 			i = static_cast<int>(f);
 			l = std::atol(str.c_str());
-            tolerance = ((l <= 999999) && (std::fabs(f - i) < 0.0000000000001));
+            tolerance = ((std::fabs(l) <= 999999) && (std::fabs(f - i) < 0.0000000000001));
 			if (DEBUG_MODE == 2) debugConvertVal(c, i, f, d, l, tolerance);
 			break;
 		case DOUBLE:
@@ -116,7 +116,7 @@ void    ScalarConverter::convert(const std::string& str)
 			i = static_cast<int>(d);
 			f = static_cast<float>(d);
 			l = std::atol(str.c_str());
-            tolerance = ((l <= 999999) && (std::fabs(d - i) < 0.0000000000001));
+            tolerance = ((std::fabs(l) <= 999999) && (std::fabs(d - i) < 0.0000000000001));
 			if (DEBUG_MODE == 2) debugConvertVal(c, i, f, d, l, tolerance);
 			break;
 		default:
@@ -127,11 +127,10 @@ void    ScalarConverter::convert(const std::string& str)
     if (type == LITERAL || type == INVALID)
         return ;
     
-	// char
 	std::cout << YLW "char  : ";
-	if (i < 0 || i > 127)
+	if (l < 0 || l > 127)
 		std::cout << YLW "impossible" << std::endl;
-	else if (i < 32 || i > 126)
+	else if (l < 32 || l > 126)
 		std::cout << WHT "Non displayable" << std::endl;
 	else
 		std::cout << WHT "'" << GRN << c << WHT "'" << NCL << std::endl;
