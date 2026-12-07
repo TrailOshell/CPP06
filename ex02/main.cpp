@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 17:38:19 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 18:58:45 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:21:02 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ Base *generate(void)
 {
 	int i = rand() % 3;
 
-	std::cout << CYN "random number   = " << YLW << i << NCL << std::endl;
+	std::cout << GRN "random number   = " << YLW << i << NCL << std::endl;
 
 	switch (i)
 	{
@@ -70,20 +70,49 @@ void identify(Base &p)
 	std::cout << std::endl;
 }
 
-int main(void)
+void repeatGenerate(int n)
 {
-	srand(time(NULL));
-	
-	Base *ptr = generate();
-	Base &ref = *ptr;
+	std::cout << PUR "running " << YLW << n << PUR " times" << NCL << std::endl;
 
-	std::cout << PUR "identify(" CYN "ptr" PUR ") --> " NCL;
-	identify(ptr);
+	for (int i = 0; i < n; i++)
+	{
+		std::cout << GRN "iteration " CYN "#" << i + 1 << " "<< NCL;
+		
+		Base *ptr = generate();
+		Base &ref = *ptr;
+
+
+		std::cout << PUR "identify(" CYN "ptr" PUR ") --> " NCL;
+		identify(ptr);
+		
+		std::cout << PUR "identify(" CYN "ref" PUR ") --> " NCL;
+		identify(ref);
+		
+		delete ptr;
+	}
+}
+
+int main(int argc, char** argv)
+{
+	srand(time(NULL));	
 	
-	std::cout << PUR "identify(" CYN "ref" PUR ") --> " NCL;
-	identify(ref);
-	
-	delete ptr;
+	if (argc == 1)
+	{
+		Base *ptr = generate();
+		Base &ref = *ptr;
+
+		std::cout << PUR "identify(" CYN "ptr" PUR ") --> " NCL;
+		identify(ptr);
+		
+		std::cout << PUR "identify(" CYN "ref" PUR ") --> " NCL;
+		identify(ref);
+		
+		delete ptr;
+	}
+	else if  (argc == 2)
+		repeatGenerate( std::atoi(argv[1]));
+	else
+		std::cout << RED "invalid input" NCL << std::endl;
 	
 	return 0;
 }
