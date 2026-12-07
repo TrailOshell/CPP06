@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 17:31:11 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:56:15 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 03:19:15 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,6 @@ static int	isInt(const std::string& str, size_t& len)
 		}
 		i++;
 	}
-
-	std::cout << "i = " << i << std::endl;
-	std::cout << "len = " << len << std::endl;
 
 	return 1;
 }

@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 02:57:08 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 03:16:19 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,6 +122,7 @@ void    ScalarConverter::convert(const std::string& str)
 		default:
 			f = std::numeric_limits<float>::quiet_NaN();
 			d = std::numeric_limits<double>::quiet_NaN();
+			l = MAX_INT + 1;
 	}
 
     if (type == PSDLTR || type == INVALID)
@@ -135,21 +136,18 @@ void    ScalarConverter::convert(const std::string& str)
 	else
 		std::cout << WHT "'" << GRN << c << WHT "'" << NCL << std::endl;
 
-	// int
 	std::cout << GRN "int   : ";
 	if (d >= MIN_INT && d <= MAX_INT)
 		std::cout << CYN << i << std::endl;
 	else
 		std::cout << YLW "impossible" << std::endl;
 
-	// float
 	std::cout << PUR "float : ";
 	if (f >= MINUS_MAX_FLOAT && f <= MAX_FLOAT)
 		std::cout << CYN << f << (tolerance ? ".0f" : "f") << NCL << std::endl;
 	else
 		std::cout << YLW "impossible" << std::endl;
 
-	// double
     std::cout << BLU "double: ";
 	if (d >= MINUS_MAX_DOUBLE && d <= MAX_DOUBLE)
 		std::cout << CYN << d << (tolerance ? ".0" : "") << NCL << std::endl;
