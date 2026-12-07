@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:36:49 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/06 16:33:55 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 17:10:51 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void test_convert(std::string str)
 
 	ScalarConverter::convert(str);
 	
-	int len = std::strlen("input: ") + str.length() + std::strlen("  ===== == =");
+	int len = str.length() + std::strlen("  ===== == =");
 	printRepeat("‾", len, GRN);
 }
 
