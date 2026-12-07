@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 16:14:57 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/07 17:32:26 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/07 18:05:41 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,10 @@ class	ScalarConverter
 		static void	convert(const std::string& str);
 };
 
+// whichType.cpp
 e_type	whichType    (const std::string& str, size_t& len);
+
+// convertType.cpp
 void	printOther   (const std::string& str);
 void	convertChar  (const std::string& str, size_t& len);
 void	convertInt   (const std::string& str);
