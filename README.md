@@ -3,15 +3,15 @@
 ## Makefile usage
 The Makefile at root of the project can compile and run all exercises
 
-`0`, `00`: compile and run `ex00`
+`r` : compile and execute all exercises
 
-`1`, `01`: compile and run `ex01`
+`0r`: compile and execute `ex00`
 
-`2`, `02`: compile and run `ex02`
+`1r`: compile and execute `ex01`
 
-`all` : compile and run all exercises
+`2r`: compile and execute `ex02`
 
-`clean`,`fclean` `re`: run their respective command on all of the exercises
+`clean`,`fclean` `re`: execute their respective command on all of the exercises
 
 `val`, `valgrind`: use `Valgrind`
 
@@ -20,17 +20,17 @@ The Makefile at root of the project can compile and run all exercises
 ### Makefile ex00
 The Makefile inside the folder `ex00` has a few more commands
 
-`r` `run`: compile and run `convert` program
+`r` `execute`: compile and execute `convert` program
 
-`d` `debug`: compile and run `d_convert` program
+`d` `debug`: compile and execute `d_convert` program
 
-`d2` `debug2`: compile and run `d2_convert` program
+`d2` `debug2`: compile and execute `d2_convert` program
     `d2` will show all debug messages including `debugConvertVal()` and  `debigDefine()`
 
 ## Program ex00 usage (./convert)
 
-run `./convert [Numeric Input]` to run the program.
-For example, if you run `./convert 42`, it should output the following
+`./convert [Numeric Input]` to execute the program.
+For example, if you use `./convert 42`, it should output the following
 ```
 42  ========== === == =
 char  : '*'
@@ -39,7 +39,7 @@ float : 42.0f
 double: 42.0
 ```
 
-if you use `./d_convert' without any argument, it will run all the default tests
+if you use `./d_convert' without any argument, it will use all the default tests
 `./d2_convert` will show more debug messages, including the variables `long l` and `bool tolerance`
 
 ## Program ex01 usage (./serialization)

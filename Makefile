@@ -64,17 +64,21 @@ valgrind:
 d: debug
 debug: 0d 1d 2d
 
-0d: 0debug
-0debug:
+0d:
 	make d -C ex00/
-0d2: 0debug2
-0debug2:
-	make d2 -C ex00/
-1d: 1debug
-1debug:
+1d:
 	make d -C ex01/
-2d: 2debug
-2debug:
+2d:
 	make d -C ex02/
 
-.PHONY: d debug 0d 0debug 0d2 0debug2 1d 1debug 2d 2debug
+d2: debug2
+debug2: 0d2 1d2 2d2
+
+0d2:
+	make d2 -C ex00/
+1d2:
+	make d2 -C ex01/
+2d2:
+	make d2 -C ex02/
+
+.PHONY: d debug 0d 1d 2d d2 debug2 0d2 1d2 2d2

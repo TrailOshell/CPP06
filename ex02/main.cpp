@@ -99,8 +99,12 @@ void repeatGenerate(int n)
 int main(int argc, char** argv)
 {
 	srand(time(NULL));	
-	
-	if (argc == 1)
+
+	if (DEBUG_MODE >= 1)
+		repeatGenerate(5);
+	else if (argc == 2)
+		repeatGenerate(std::atoi(argv[1]));
+	else if (argc == 1)
 	{
 		Base *ptr = generate();
 		Base &ref = *ptr;
@@ -113,8 +117,6 @@ int main(int argc, char** argv)
 		
 		delete ptr;
 	}
-	else if  (argc == 2)
-		repeatGenerate(std::atoi(argv[1]));
 	else
 		std::cout << RED "invalid input" NCL << std::endl;
 	

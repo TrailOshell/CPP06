@@ -18,12 +18,11 @@ int main(int argc, char** argv)
 	{
 		Data *data    = new Data;
 		data->name    = argv[1];
-		data->age     = std::atoi(argv[2]);
-		data->surname = argv[3];
+		data->surname = argv[2];
+		data->age     = std::atoi(argv[3]);
 
-		std::cout << BLU "name   : " << CYN << data->name    << NCL << std::endl;
-		std::cout << BLU "age    : " << YLW << data->age     << NCL << std::endl;
-		std::cout << BLU "surname: " << CYN << data->surname << NCL << std::endl;
+		std::cout << BLU "name   : " << CYN << data->name << " " << data->surname << NCL << std::endl;
+		std::cout << BLU "age    : " << YLW << data->age  << NCL << std::endl;
 		
 		uintptr_t raw    = Serializer::serialize(data);
 
@@ -31,10 +30,9 @@ int main(int argc, char** argv)
 
 		Data *serialized = Serializer::deserialize(raw);
 
-		std::cout << BLU "name   : " << CYN << serialized->name    << NCL << std::endl;
-		std::cout << BLU "age    : " << YLW << serialized->age     << NCL << std::endl;
-		std::cout << BLU "surname: " << CYN << serialized->surname << NCL << std::endl;
-
+		std::cout << BLU "name   : " << CYN << serialized->name << " " << serialized->surname << NCL << std::endl;
+		std::cout << BLU "age    : " << YLW << serialized->age  << NCL << std::endl;
+		
 		delete data;
 
 		return (0);
@@ -42,15 +40,14 @@ int main(int argc, char** argv)
 
 	Data *data    = new Data;
 	data->name    = "Caliban";
-	data->age     = 42;
 	data->surname = "Edison";
+	data->age     = 42;
 
 	uintptr_t raw    = Serializer::serialize(data);
 	Data *serialized = Serializer::deserialize(raw);
 
-	std::cout << CYN << serialized->name    << NCL << std::endl;
-	std::cout << YLW << serialized->age     << NCL << std::endl;
-	std::cout << CYN << serialized->surname << NCL << std::endl;
+	std::cout << BLU "name   : " << CYN << serialized->name << " " << serialized->surname << NCL << std::endl;
+	std::cout << BLU "age    : " << YLW << serialized->age     << NCL << std::endl;
 
 	delete data;
 

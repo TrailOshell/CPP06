@@ -19,7 +19,6 @@ Serializer::Serializer(Serializer const &other)
 	*this = other;
 }
 
-
 Serializer &Serializer::operator=(Serializer const &other)
 {
 	if (this != &other)
