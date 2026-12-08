@@ -49,6 +49,9 @@ if you use `./d_convert' without any argument, it will use all the default tests
 `./d2_serialization [raw_address]` for testing undefined behaviour on deserializing random address
 
 ## ex02 usage
+`./identify` test once
+`./d_identify` test 5 times by default
+`./d_identify [times]` to input how many times to iterate the test
 
 ## Resources dump
 <details>
