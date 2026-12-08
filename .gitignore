@@ -67,6 +67,9 @@ vcpkg_installed/
 Testing/
 .cache/
 
+# vscode
+.vscode/settings.json
+
 # CPP06
 en.subject.pdf
 ex00/convert
