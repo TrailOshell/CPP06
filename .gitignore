@@ -74,5 +74,7 @@ ex00/d_convert
 ex00/d2_convert
 ex01/serialization
 ex01/d_serialization
+ex01/d2_serialization
 ex02/identify
 ex02/d_identify
+ex02/d2_identify

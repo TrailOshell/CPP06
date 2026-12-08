@@ -40,16 +40,13 @@ re: fclean all
 r: run
 run: 0r 1r 2r
 
-0r: 00r
-00r:
+0r:
 	make r -C ex00/
 
-1r: 01r
-01r: 
+1r:
 	make r -C ex01/
 
-2r: 02r
-02r:
+2r:
 	make r -C ex02/
 
 val: valgrind
@@ -64,11 +61,14 @@ valgrind:
 d: debug
 debug: 0d 1d 2d
 
-0d:
+0d: 0d1
+0d1:
 	make d -C ex00/
-1d:
+1d: 1d1
+1d1:
 	make d -C ex01/
-2d:
+2d: 2d1
+2d1:
 	make d -C ex02/
 
 d2: debug2
