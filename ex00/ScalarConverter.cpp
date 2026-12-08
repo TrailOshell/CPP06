@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ScalarConverter.cpp                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
+/*   By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 14:45:01 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 05:00:23 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:15:37 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,6 @@ void    ScalarConverter::convert(const std::string& str)
 		default:
 			f = std::numeric_limits<float>::quiet_NaN();
 			d = std::numeric_limits<double>::quiet_NaN();
-			l = MAX_INT + 1;
 	}
 
     if (type == PSDLTR || type == INVALID)
