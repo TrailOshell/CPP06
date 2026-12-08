@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/08 15:34:15 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 15:38:55 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,7 +55,7 @@ debug: 0d 1d 2d
 0d: 0debug
 0debug:
 	make d -C ex00/
-0d2: 0debug
+0d2: 0debug2
 0debug2:
 	make d2 -C ex00/
 1d: 1debug
