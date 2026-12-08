@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
+#    By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/06 14:47:53 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/08 04:11:16 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 15:33:03 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -59,9 +59,18 @@ re: fclean all
 r: run
 
 run: all
-	./$(NAME) 10
+	./$(NAME) nan 
+	./$(NAME) nanf
+	./$(NAME) +inf 
+	./$(NAME) +inff
+	./$(NAME) -inf 
+	./$(NAME) -inff
+	./$(NAME) xX_INVALID_INPUT_Xx
+	./$(NAME) 42
 	./$(NAME) a
+	./$(NAME) 0.42f
 	./$(NAME) 0.42
+	./$(NAME) 4242424242424242424242.42f
 
 VFLAGS		=	--leak-check=full --show-leak-kinds=all
 

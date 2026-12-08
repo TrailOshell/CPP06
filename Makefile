@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/08 15:21:15 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 15:34:15 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -36,6 +36,9 @@ fclean:
 	make fclean -C ex02/
 
 re: fclean all
+
+r: run
+run: all
 
 val: valgrind
 valgrind:
