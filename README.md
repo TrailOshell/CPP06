@@ -27,6 +27,24 @@ The Makefile inside the folder `ex00` has a few more commands
 `d2` `debug2`: compile and run `d2_convert` program
     `d2` will show all debug messages including `debugConvertVal()` and  `debigDefine()`
 
+## Program ex00 usage (./convert)
+
+run `./convert [Numeric Input]` to run the program.
+For example, if you run `./convert 42`, it should output the following
+```
+42  ========== === == =
+char  : '*'
+int   : 42
+float : 42.0f
+double: 42.0
+```
+
+if you use `./d_convert' without any argument, it will run all the default tests
+`./d2_convert` will show more debug messages, including the variables `long l` and `bool tolerance`
+
+## Program ex01 usage (./serialization)
+
+## Program ex02 usage (./identify)
 
 ## Resources dump
 <details>
