@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/08 15:38:55 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 16:08:36 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -14,15 +14,15 @@ all: 0 1 2
 
 0: 00
 00:
-	make r -C ex00/
+	make -C ex00/
 
 1: 01
 01: 
-	make r -C ex01/
+	make -C ex01/
 
 2: 02
 02:
-	make r -C ex02/
+	make -C ex02/
 
 clean:
 	@echo "$(RED) clean all"
@@ -38,7 +38,19 @@ fclean:
 re: fclean all
 
 r: run
-run: all
+run: 0r 1r 2r
+
+0r: 00r
+00r:
+	make r -C ex00/
+
+1r: 01r
+01r: 
+	make r -C ex01/
+
+2r: 02r
+02r:
+	make r -C ex02/
 
 val: valgrind
 valgrind:
