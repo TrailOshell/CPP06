@@ -48,7 +48,7 @@ void identify(Base &p)
 		std::cout << GRN "A " NCL;
 	}
 	catch (std::exception &e) {
-		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+		if (DEBUG_MODE == 2) std::cerr << RED << e.what() << NCL << " ";
 	}
 	
 	try {
@@ -56,7 +56,7 @@ void identify(Base &p)
 		std::cout << BLU "B " NCL;
 	}
 	catch (std::exception &e) {
-		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+		if (DEBUG_MODE == 2) std::cerr << RED << e.what() << NCL << " ";
 	}
 	
 	try {
@@ -64,7 +64,7 @@ void identify(Base &p)
 		std::cout << YLW "C " NCL;
 	}
 	catch (std::exception &e) {
-		if (DEBUG_MODE == 1) std::cerr << RED << e.what() << NCL << " ";
+		if (DEBUG_MODE == 2) std::cerr << RED << e.what() << NCL << " ";
 	}
 
 	std::cout << std::endl;

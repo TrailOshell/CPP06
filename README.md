@@ -44,6 +44,10 @@ if you use `./d_convert' without any argument, it will use all the default tests
 
 ## Program ex01 usage (./serialization)
 
+`./serialization` with no argument for simple test output
+`./serialization [name] [surname] [age]` for testing with input
+`./d2_serialization [raw_address]` for testing undefined behaviour on deserializing random address
+
 ## Program ex02 usage (./identify)
 
 ## Resources dump
@@ -74,5 +78,12 @@ if you use `./d_convert' without any argument, it will use all the default tests
 - https://stackoverflow.com/questions/22903250/error-nullptr-was-not-declared
 - https://stackoverflow.com/questions/10932479/in-gcc-how-can-i-mute-the-fpermissive-warning
 - https://stackoverflow.com/questions/2855121/what-is-the-purpose-of-using-pedantic-in-the-gcc-g-compiler
+
+</details>
+
+<details>
+<summary> ex01 </summary>
+
+- https://www.geeksforgeeks.org/cpp/reinterpret_cast-in-c-type-casting-operators/
 
 </details>
