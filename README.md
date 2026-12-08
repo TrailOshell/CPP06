@@ -27,7 +27,7 @@ The Makefile inside the folder `ex00` has a few more commands
 `d2` `debug2`: compile and execute `d2_convert` program
     `d2` will show all debug messages including `debugConvertVal()` and  `debigDefine()`
 
-## Program ex00 usage (./convert)
+## ex00 usage
 
 `./convert [Numeric Input]` to execute the program.
 For example, if you use `./convert 42`, it should output the following
@@ -42,13 +42,13 @@ double: 42.0
 if you use `./d_convert' without any argument, it will use all the default tests
 `./d2_convert` will show more debug messages, including the variables `long l` and `bool tolerance`
 
-## Program ex01 usage (./serialization)
+## ex01 usage
 
 `./serialization` with no argument for simple test output
 `./serialization [name] [surname] [age]` for testing with input
 `./d2_serialization [raw_address]` for testing undefined behaviour on deserializing random address
 
-## Program ex02 usage (./identify)
+## ex02 usage
 
 ## Resources dump
 <details>
@@ -85,5 +85,12 @@ if you use `./d_convert' without any argument, it will use all the default tests
 <summary> ex01 </summary>
 
 - https://www.geeksforgeeks.org/cpp/reinterpret_cast-in-c-type-casting-operators/
+
+</details>
+
+<details>
+<summary> ex02 </summary>
+
+- https://www.geeksforgeeks.org/cpp/dynamic-_cast-in-cpp/
 
 </details>
