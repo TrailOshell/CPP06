@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
+#    By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 03:20:17 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/08 03:58:15 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/08 15:21:15 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -43,11 +43,23 @@ valgrind:
 	make val -C ex01/
 	make val -C ex02/
 
-d: debug
-debug:
-	make d -C ex00/
-	make d -C ex01/
-	make d -C ex02/
-
 .PHONY: all clean fclean re
 .PHONY: val valgrind 0 00 1 01 2 02
+
+d: debug
+debug: 0d 1d 2d
+
+0d: 0debug
+0debug:
+	make d -C ex00/
+0d2: 0debug
+0debug2:
+	make d2 -C ex00/
+1d: 1debug
+1debug:
+	make d -C ex01/
+2d: 2debug
+2debug:
+	make d -C ex02/
+
+.PHONY: d debug 0d 0debug 0d2 0debug2 1d 1debug 2d 2debug
