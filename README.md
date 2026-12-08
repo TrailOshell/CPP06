@@ -88,6 +88,7 @@ if you use `./d_convert' without any argument, it will use all the default tests
 <summary> ex01 </summary>
 
 - https://www.geeksforgeeks.org/cpp/reinterpret_cast-in-c-type-casting-operators/
+- https://en.cppreference.com/cpp/language/reinterpret_cast
 
 </details>
 
